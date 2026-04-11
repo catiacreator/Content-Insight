@@ -17,9 +17,9 @@ export default function Reels() {
         <p>{p.sub}</p>
       </div>
 
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'1px', background:'rgba(255,255,255,0.05)', borderTop:'1px solid rgba(255,255,255,0.05)', position:'relative', zIndex:1 }}>
+      <div className="stats-strip s4">
         {p.stats.map(({ num, label }) => (
-          <div key={num} style={{ background:'var(--black)', padding:'2rem', textAlign:'center' }}>
+          <div key={num} className="stats-cell">
             <div className="stat-num">{num}</div>
             <div className="stat-label">{label}</div>
           </div>
@@ -32,7 +32,7 @@ export default function Reels() {
         <div className="section-label reveal"><div className="line"></div><div className="text">{p.s1_label}</div></div>
         <h2 className="section-heading reveal">{p.s1_heading} <span className="g">{p.s1_grad}</span></h2>
 
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'1.2rem' }} className="reveal">
+        <div className="g-3 reveal">
           {p.mindset.map(({ icon, badge, title, desc }, i) => (
             <div key={title} className="card">
               <span className="card-icon">{icon}</span>
@@ -50,14 +50,14 @@ export default function Reels() {
         <div className="section-label reveal"><div className="line"></div><div className="text">{p.s2_label}</div></div>
         <h2 className="section-heading reveal">{p.s2_heading} <span className="g">{p.s2_grad}</span></h2>
 
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'1.5rem' }} className="reveal">
+        <div className="g-2 reveal">
           {p.features.map(({ icon, badge, title, desc, items }, i) => (
             <div key={title} className="card">
               <span className="card-icon">{icon}</span>
               <div className={`badge ${['yellow','pink','purple','white','yellow','pink'][i]}`}>{badge}</div>
               <div className="card-title">{title}</div>
               <div className="card-desc">{desc}</div>
-              {items && <ul className="check-list" style={{ marginTop:'1rem' }}>
+              {items && <ul className="check-list" style={{ marginTop:'0.9rem' }}>
                 {items.map(item => <li key={item}>{item}</li>)}
               </ul>}
             </div>
@@ -73,11 +73,11 @@ export default function Reels() {
 
         <div style={{ display:'flex', flexDirection:'column', gap:'1px', background:'rgba(255,255,255,0.05)' }} className="reveal">
           {p.steps.map(({ num, title, desc }) => (
-            <div key={num} style={{ background:'var(--gray)', padding:'1.8rem 2rem', display:'grid', gridTemplateColumns:'auto 1fr', gap:'2rem', alignItems:'center', border:'1px solid rgba(255,255,255,0.06)' }}>
-              <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'3rem', background:'var(--grad)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', lineHeight:1, width:'50px', textAlign:'center' }}>{num}</div>
+            <div key={num} style={{ background:'var(--gray)', padding:'1.4rem 1.6rem', display:'grid', gridTemplateColumns:'auto 1fr', gap:'1.5rem', alignItems:'center', border:'1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'2.5rem', background:'var(--grad)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', lineHeight:1, width:'44px', textAlign:'center' }}>{num}</div>
               <div>
-                <div style={{ fontSize:'1rem', fontWeight:700, marginBottom:'0.4rem' }}>{title}</div>
-                <div style={{ fontSize:'0.82rem', color:'rgba(255,255,255,0.45)', lineHeight:1.6 }}>{desc}</div>
+                <div style={{ fontSize:'0.95rem', fontWeight:700, marginBottom:'0.3rem' }}>{title}</div>
+                <div style={{ fontSize:'0.81rem', color:'rgba(255,255,255,0.45)', lineHeight:1.6 }}>{desc}</div>
               </div>
             </div>
           ))}

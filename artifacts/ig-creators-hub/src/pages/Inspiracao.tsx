@@ -23,20 +23,22 @@ export default function Inspiracao() {
         <h2 className="section-heading reveal">{p.s1_heading} <span className="g">{p.s1_grad}</span></h2>
         <p className="section-sub reveal">{p.s1_sub}</p>
 
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:'1.2rem' }} className="reveal">
-          <div className="card" style={{ gridColumn:'span 2', display:'grid', gridTemplateColumns:'1fr 1fr', gap:'2rem', alignItems:'center' }}>
-            <div>
-              <span className="badge pink">{p.collabs_badge}</span>
-              <div className="card-title" style={{ fontSize:'1.3rem', marginBottom:'0.8rem' }}>{p.collabs_title}</div>
-              <div className="card-desc" style={{ marginBottom:'1.5rem' }}>{p.collabs_desc}</div>
-              <ul className="check-list">
-                {p.collabs_items.map(item => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-            <div style={{ background:'linear-gradient(135deg,rgba(197,53,132,0.12),rgba(131,58,180,0.12))', border:'1px solid rgba(197,53,132,0.2)', borderRadius:'12px', padding:'2rem', textAlign:'center' }}>
-              <div style={{ fontSize:'4rem', marginBottom:'1rem' }}>🤝</div>
-              <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'3rem', background:'var(--grad)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>{p.collabs_stat}</div>
-              <div style={{ fontSize:'0.78rem', color:'rgba(255,255,255,0.4)', marginTop:'0.5rem' }}>{p.collabs_stat_sub}</div>
+        <div className="g-2 reveal">
+          <div className="card span-2">
+            <div className="g-inner">
+              <div>
+                <span className="badge pink">{p.collabs_badge}</span>
+                <div className="card-title" style={{ fontSize:'1.2rem', marginBottom:'0.7rem' }}>{p.collabs_title}</div>
+                <div className="card-desc" style={{ marginBottom:'1.3rem' }}>{p.collabs_desc}</div>
+                <ul className="check-list">
+                  {p.collabs_items.map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+              <div style={{ background:'linear-gradient(135deg,rgba(197,53,132,0.12),rgba(131,58,180,0.12))', border:'1px solid rgba(197,53,132,0.2)', borderRadius:'12px', padding:'1.8rem', textAlign:'center' }}>
+                <div style={{ fontSize:'3.5rem', marginBottom:'0.8rem' }}>🤝</div>
+                <div style={{ fontFamily:"'Bebas Neue',sans-serif", fontSize:'2.8rem', background:'var(--grad)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>{p.collabs_stat}</div>
+                <div style={{ fontSize:'0.76rem', color:'rgba(255,255,255,0.4)', marginTop:'0.4rem' }}>{p.collabs_stat_sub}</div>
+              </div>
             </div>
           </div>
 
@@ -61,7 +63,7 @@ export default function Inspiracao() {
         <h2 className="section-heading reveal">{p.s2_heading} <span className="g">{p.s2_grad}</span></h2>
         <p className="section-sub reveal">{p.s2_sub}</p>
 
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'1rem' }} className="reveal">
+        <div className="g-4 reveal">
           {p.discover.map(({ icon, title, desc }) => (
             <div key={title} className="card">
               <span className="card-icon">{icon}</span>
@@ -80,21 +82,21 @@ export default function Inspiracao() {
         <p className="section-sub reveal">{p.s3_sub}</p>
 
         <div className="info-box reveal" style={{ marginBottom:'1.5rem' }}>
-          <div style={{ fontSize:'0.7rem', fontWeight:800, letterSpacing:'0.15em', textTransform:'uppercase', color:'rgba(255,255,255,0.35)', marginBottom:'0.8rem' }}>{p.ai_label}</div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'1.2rem' }}>
+          <div style={{ fontSize:'0.68rem', fontWeight:800, letterSpacing:'0.15em', textTransform:'uppercase', color:'rgba(255,255,255,0.35)', marginBottom:'0.8rem' }}>{p.ai_label}</div>
+          <div className="g-3">
             {p.ai_prompts.map(text => (
-              <div key={text} style={{ background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.06)', borderRadius:'10px', padding:'1.2rem' }}>
-                <div style={{ fontSize:'1.4rem', marginBottom:'0.5rem' }}>💬</div>
-                <div style={{ fontSize:'0.8rem', fontStyle:'italic', color:'rgba(255,255,255,0.5)', lineHeight:1.5 }}>{text}</div>
+              <div key={text} style={{ background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.06)', borderRadius:'10px', padding:'1.1rem' }}>
+                <div style={{ fontSize:'1.3rem', marginBottom:'0.4rem' }}>💬</div>
+                <div style={{ fontSize:'0.79rem', fontStyle:'italic', color:'rgba(255,255,255,0.5)', lineHeight:1.5 }}>{text}</div>
               </div>
             ))}
           </div>
         </div>
 
         <div className="info-box reveal">
-          <div style={{ fontSize:'2rem', marginBottom:'0.8rem' }}>🎵</div>
-          <div style={{ fontSize:'1rem', fontWeight:700, marginBottom:'0.5rem' }}>{p.audio_title}</div>
-          <div style={{ fontSize:'0.85rem', color:'rgba(255,255,255,0.45)', lineHeight:1.65 }}>{p.audio_desc}</div>
+          <div style={{ fontSize:'1.8rem', marginBottom:'0.7rem' }}>🎵</div>
+          <div style={{ fontSize:'0.97rem', fontWeight:700, marginBottom:'0.4rem' }}>{p.audio_title}</div>
+          <div style={{ fontSize:'0.84rem', color:'rgba(255,255,255,0.45)', lineHeight:1.65 }}>{p.audio_desc}</div>
         </div>
       </div>
     </>
