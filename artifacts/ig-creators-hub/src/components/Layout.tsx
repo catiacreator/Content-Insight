@@ -110,7 +110,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="orb orb-3"></div>
 
       <header>
-        <Link to="/" className="logo">IG Creators Hub</Link>
+        <Link to="/" className="logo">IG Dicas</Link>
         <nav>
           {NAV_LINKS.map(({ to, label }) => (
             <Link key={to} to={to} className={location === to ? 'active' : ''}>
@@ -140,7 +140,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer>
-        <div className="footer-logo">IG Creators Hub</div>
+        <div className="footer-logo">IG Dicas</div>
         <div className="footer-links">
           {NAV_LINKS.map(({ to, label }) => (
             <Link key={to} to={to}>{label}</Link>
