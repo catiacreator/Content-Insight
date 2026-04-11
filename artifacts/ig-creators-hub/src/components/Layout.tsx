@@ -26,7 +26,7 @@ const NAV_LINKS = [
   { to: '/seguranca', label: 'Segurança' },
 ];
 
-const NAV_LINKS_FOOTER = [...NAV_LINKS, { to: '/links', label: 'Links' }];
+const NAV_LINKS_FOOTER = [...NAV_LINKS, { to: '/links', label: 'Links' }, { to: '/fontes', label: 'Fontes' }];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -165,7 +165,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer>
-        <div className="footer-logo">IG Dicas</div>
+        <div className="footer-logo">Insta com Cátia Creator</div>
         <div className="footer-links">
           {NAV_LINKS_FOOTER.map(({ to, label }) => (
             <Link key={to} to={to}>{label}</Link>

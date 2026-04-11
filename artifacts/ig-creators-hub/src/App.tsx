@@ -9,6 +9,7 @@ import Monetizar from "./pages/Monetizar";
 import Reels from "./pages/Reels";
 import Seguranca from "./pages/Seguranca";
 import Links from "./pages/Links";
+import Fontes from "./pages/Fontes";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/reels" component={Reels} />
         <Route path="/seguranca" component={Seguranca} />
         <Route path="/links" component={Links} />
+        <Route path="/fontes" component={Fontes} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
