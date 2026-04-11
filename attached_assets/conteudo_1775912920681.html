@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conteúdo — IG Creators Hub</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --yellow: #FEDA77;
+  --orange: #F77737;
+  --pink: #F56040;
+  --magenta: #C13584;
+  --purple: #833AB4;
+  --deep: #5851DB;
+  --black: #0A0A0A;
+  --white: #FAFAFA;
+  --gray: #111111;
+  --gray2: #1C1C1C;
+  --gray3: #2A2A2A;
+  --grad: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 25%, var(--pink) 50%, var(--magenta) 75%, var(--purple) 100%);
+  --grad-h: linear-gradient(90deg, var(--yellow), var(--orange), var(--pink), var(--magenta), var(--purple));
+  --grad-subtle: linear-gradient(135deg, rgba(254,218,119,0.12) 0%, rgba(245,96,64,0.08) 50%, rgba(131,58,180,0.12) 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* CURSOR */
+.cursor { width:12px; height:12px; background:var(--grad); border-radius:50%; position:fixed; pointer-events:none; z-index:99999; transition:transform 0.15s ease; mix-blend-mode:screen; }
+.cursor-ring { width:36px; height:36px; border:1px solid rgba(254,218,119,0.35); border-radius:50%; position:fixed; pointer-events:none; z-index:99998; transition:all 0.25s ease; }
+
+/* ORBS */
+.orb { position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:0; opacity:0.15; }
+.orb-1 { width:500px; height:500px; background:var(--purple); top:-200px; right:-100px; }
+.orb-2 { width:350px; height:350px; background:var(--magenta); bottom:10%; left:-120px; }
+.orb-3 { width:250px; height:250px; background:var(--yellow); top:45%; right:8%; opacity:0.1; }
+
+/* HEADER */
+header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1.2rem 3rem;
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,10,10,0.88);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.3rem; letter-spacing:0.08em;
+  background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  text-decoration:none;
+}
+
+nav { display:flex; gap:0.2rem; flex-wrap:wrap; }
+
+nav a {
+  color:rgba(255,255,255,0.45);
+  text-decoration:none;
+  font-size:0.68rem; font-weight:600;
+  letter-spacing:0.05em;
+  padding:0.4rem 0.75rem;
+  border-radius:20px;
+  transition:all 0.2s;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+nav a:hover { color:white; background:rgba(255,255,255,0.07); }
+nav a.active { color:var(--yellow); background:rgba(254,218,119,0.08); }
+
+.nav-badge {
+  display:flex; align-items:center; gap:0.5rem;
+  font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:0.35rem 0.9rem; border-radius:20px;
+  border:1px solid rgba(254,218,119,0.25); color:var(--yellow);
+}
+.nav-dot { width:5px; height:5px; background:var(--yellow); border-radius:50%; animation:blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* TICKER */
+.ticker-wrap { overflow:hidden; white-space:nowrap; padding:0.6rem 0; background:rgba(255,255,255,0.025); border-bottom:1px solid rgba(255,255,255,0.04); position:relative; z-index:10; }
+.ticker { display:inline-block; animation:scroll-left 45s linear infinite; }
+.ticker-item { display:inline-block; font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:0 2.5rem; color:rgba(255,255,255,0.4); }
+.ticker-dot { display:inline-block; width:4px; height:4px; background:var(--grad); border-radius:50%; margin-right:2.5rem; vertical-align:middle; }
+@keyframes scroll-left { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* PAGE HERO */
+.page-hero {
+  padding:5rem 3rem 4rem;
+  position:relative; z-index:1;
+  max-width:900px;
+}
+
+.page-eyebrow {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font-size:0.65rem; font-weight:800; letter-spacing:0.2em; text-transform:uppercase;
+  color:rgba(255,255,255,0.35);
+  margin-bottom:1.5rem;
+  padding:0.35rem 1rem; border:1px solid rgba(255,255,255,0.08); border-radius:20px;
+}
+.page-eyebrow::before { content:''; display:inline-block; width:16px; height:2px; background:var(--grad); }
+
+.page-hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3.5rem,7vw,6.5rem);
+  line-height:0.95;
+  letter-spacing:0.02em;
+  margin-bottom:1.5rem;
+}
+.page-hero h1 .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.page-hero h1 .o { -webkit-text-stroke:1px rgba(255,255,255,0.15); -webkit-text-fill-color:transparent; }
+
+.page-hero p {
+  font-size:1rem; line-height:1.75;
+  color:rgba(255,255,255,0.45);
+  max-width:580px;
+  font-weight:400;
+}
+
+/* GRAD DIVIDER */
+.grad-divider { height:1px; background:linear-gradient(90deg,transparent,rgba(254,218,119,0.25),rgba(197,53,132,0.25),transparent); }
+
+/* SECTION */
+.section { padding:5rem 3rem; max-width:1400px; margin:0 auto; position:relative; z-index:1; }
+
+.section-label {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font-size:0.62rem; font-weight:800; letter-spacing:0.22em; text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.section-label .line { width:22px; height:2px; background:var(--grad); border-radius:2px; }
+.section-label .text { color:rgba(255,255,255,0.4); }
+
+.section-heading {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  line-height:1; letter-spacing:0.02em;
+  margin-bottom:0.5rem;
+}
+.section-heading .g { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+.section-sub {
+  font-size:0.88rem; color:rgba(255,255,255,0.4);
+  max-width:520px; line-height:1.65;
+  margin-bottom:2.5rem; font-weight:400;
+}
+
+/* CARDS BASE */
+.card {
+  background:var(--gray);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;
+  padding:2rem;
+  transition:all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover { transform:translateY(-5px); border-color:rgba(255,255,255,0.12); }
+.card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:var(--grad); transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.card:hover::after { transform:scaleX(1); }
+
+.card-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+.card-title { font-size:1rem; font-weight:700; margin-bottom:0.5rem; }
+.card-desc { font-size:0.8rem; line-height:1.65; color:rgba(255,255,255,0.45); }
+
+/* BADGES */
+.badge {
+  display:inline-block; font-size:0.58rem; font-weight:800;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:0.25rem 0.7rem; border-radius:20px; margin-bottom:0.8rem;
+}
+.badge.yellow { background:rgba(254,218,119,0.12); color:var(--yellow); }
+.badge.pink { background:rgba(197,53,132,0.12); color:#E879B0; }
+.badge.purple { background:rgba(131,58,180,0.15); color:#B57BFF; }
+.badge.white { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.5); }
+.badge.green { background:rgba(74,222,128,0.12); color:#4ADE80; }
+
+/* CHECKLIST */
+.check-list { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+.check-list li {
+  font-size:0.8rem; color:rgba(255,255,255,0.5);
+  display:flex; gap:0.7rem; line-height:1.5; align-items:flex-start;
+}
+.check-list li::before {
+  content:'→'; flex-shrink:0;
+  background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  font-weight:700; font-size:0.72rem; margin-top:0.05rem;
+}
+
+/* GRADIENT TEXT UTIL */
+.grad-text { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* FOOTER */
+footer {
+  padding:2.5rem 3rem;
+  border-top:1px solid rgba(255,255,255,0.05);
+  display:flex; justify-content:space-between; align-items:center;
+  position:relative; z-index:1;
+}
+.footer-logo { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:0.08em; }
+.footer-links { display:flex; gap:1.5rem; }
+.footer-links a { font-size:0.68rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.25); text-decoration:none; transition:color 0.2s; }
+.footer-links a:hover { color:rgba(255,255,255,0.6); }
+.footer-note { font-size:0.62rem; color:rgba(255,255,255,0.18); letter-spacing:0.08em; font-weight:500; }
+
+/* CTA BUTTON */
+.btn-grad {
+  display:inline-flex; align-items:center; gap:0.7rem;
+  padding:0.85rem 2rem; border-radius:50px;
+  font-size:0.8rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  text-decoration:none; background:var(--grad); color:white;
+  transition:all 0.3s; box-shadow:0 0 30px rgba(197,53,132,0.2);
+}
+.btn-grad:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(197,53,132,0.35); }
+
+.btn-outline {
+  display:inline-flex; align-items:center; gap:0.7rem;
+  padding:0.85rem 2rem; border-radius:50px;
+  font-size:0.8rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  text-decoration:none; background:transparent;
+  border:1px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.7);
+  transition:all 0.3s;
+}
+.btn-outline:hover { border-color:rgba(197,53,132,0.4); color:white; }
+
+/* INFO BOX */
+.info-box {
+  background:linear-gradient(135deg,rgba(254,218,119,0.06),rgba(197,53,132,0.06),rgba(131,58,180,0.06));
+  border:1px solid rgba(197,53,132,0.2);
+  border-radius:16px; padding:2rem;
+}
+
+/* STAT BOX */
+.stat-box {
+  background:var(--gray); border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px; padding:1.5rem; text-align:center;
+}
+.stat-num {
+  font-family:'Bebas Neue',sans-serif; font-size:3rem;
+  background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  line-height:1; margin-bottom:0.3rem;
+}
+.stat-label { font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.35); }
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header { padding:1rem 1.5rem; }
+  nav { display:none; }
+  .page-hero { padding:3rem 1.5rem 2.5rem; }
+  .section { padding:3.5rem 1.5rem; }
+  footer { flex-direction:column; gap:1.2rem; text-align:center; }
+  body { cursor:auto; }
+  .cursor,.cursor-ring { display:none; }
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div><div class="cursor-ring" id="cursorRing"></div>
+<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+<header>
+  <a href="index.html" class="logo">IG Creators Hub</a>
+  <nav><a href="index.html">Início</a><a href="inspiracao.html">Inspiração</a><a href="conteudo.html" class="active">Conteúdo</a><a href="tempo.html">Poupar Tempo</a><a href="crescer.html">Crescer</a><a href="monetizar.html">Monetizar</a><a href="reels.html">Reels</a><a href="seguranca.html">Segurança</a></nav>
+  <div class="nav-badge"><div class="nav-dot"></div>2026</div>
+</header>
+<div class="ticker-wrap"><div class="ticker"><span class="ticker-item"><span class="ticker-dot"></span>Reels = 50% do tempo no Instagram</span><span class="ticker-item"><span class="ticker-dot"></span>4,5 mil milhões de Reels partilhados por dia</span><span class="ticker-item"><span class="ticker-dot"></span>Hook nos primeiros 3 segundos</span><span class="ticker-item"><span class="ticker-dot"></span>Saves > Likes no algoritmo 2026</span><span class="ticker-item"><span class="ticker-dot"></span>Resolução mínima 720p nos Reels</span><span class="ticker-item"><span class="ticker-dot"></span>Menos de 3 minutos para recomendação a novos públicos</span><span class="ticker-item"><span class="ticker-dot"></span>Responde a comentários nas primeiras 24h</span><span class="ticker-item"><span class="ticker-dot"></span>Áudio em alta = mais distribuição</span><span class="ticker-item"><span class="ticker-dot"></span>Reels = 50% do tempo no Instagram</span><span class="ticker-item"><span class="ticker-dot"></span>4,5 mil milhões de Reels partilhados por dia</span><span class="ticker-item"><span class="ticker-dot"></span>Hook nos primeiros 3 segundos</span><span class="ticker-item"><span class="ticker-dot"></span>Saves > Likes no algoritmo 2026</span><span class="ticker-item"><span class="ticker-dot"></span>Resolução mínima 720p nos Reels</span><span class="ticker-item"><span class="ticker-dot"></span>Menos de 3 minutos para recomendação a novos públicos</span><span class="ticker-item"><span class="ticker-dot"></span>Responde a comentários nas primeiras 24h</span><span class="ticker-item"><span class="ticker-dot"></span>Áudio em alta = mais distribuição</span></div></div>
+
+<div class="page-hero">
+  <div class="page-eyebrow">Criar · Conteúdo</div>
+  <h1><span class="g">CONTEÚDO</span><br><span class="o">ENVOLVENTE</span></h1>
+  <p>Expressão criativa que cria conexões reais. Conhece as ferramentas novas, as boas práticas para Reels e as estratégias para cultivar uma audiência fiel.</p>
+</div>
+
+<div class="grad-divider"></div>
+
+<div class="section">
+  <div class="section-label reveal"><div class="line"></div><div class="text">Novidades 2026</div></div>
+  <h2 class="section-heading reveal">FERRAMENTAS <span class="g">NOVAS</span></h2>
+  <p class="section-sub reveal">O Instagram continua a lançar funcionalidades que tornam mais fácil criar conteúdo de qualidade e testar ideias sem risco.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;" class="reveal">
+    <div class="card" style="border-color:rgba(254,218,119,0.2);background:linear-gradient(135deg,rgba(254,218,119,0.05),transparent);">
+      <span class="card-icon">🧪</span>
+      <div class="badge yellow">Novo</div>
+      <div class="card-title">Reels de Teste</div>
+      <div class="card-desc">Partilha Reels com não seguidores primeiro, antes de publicares para os teus seguidores. Após 24h tens as métricas de engajamento disponíveis para decidir se publicas ou não.</div>
+      <ul class="check-list" style="margin-top:1rem;">
+        <li>Não aparece no teu perfil público</li>
+        <li>Mostrado apenas a não seguidores</li>
+        <li>Dados reais antes do comprometimento</li>
+        <li>Requer conta profissional</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="card-icon">📝</span>
+      <div class="badge pink">Atualizado</div>
+      <div class="card-title">Ferramentas de Texto</div>
+      <div class="card-desc">Mais formas de te expressares com texto — novas fontes, animações, posicionamento e personalização visual para tornar cada Reel único e reconhecível.</div>
+      <ul class="check-list" style="margin-top:1rem;">
+        <li>Múltiplos estilos tipográficos</li>
+        <li>Animações de entrada e saída</li>
+        <li>Texto sincronizado com o áudio</li>
+        <li>Fontes com IA no app Edits</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(131,58,180,0.2);background:linear-gradient(135deg,rgba(131,58,180,0.05),transparent);">
+      <span class="card-icon">🎶</span>
+      <div class="badge purple">Novo</div>
+      <div class="card-title">Até 20 Faixas de Áudio</div>
+      <div class="card-desc">Adiciona até 20 faixas de áudio num único Reel, com alinhamento visual entre faixas. Cria camadas de som sem sair do editor do Instagram.</div>
+      <ul class="check-list" style="margin-top:1rem;">
+        <li>Alinhamento visual entre faixas</li>
+        <li>Usa apenas áudio licenciado para monetizar</li>
+        <li>Mistura voz, música e efeitos sonoros</li>
+        <li>Controlo de volume por faixa</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="grad-divider"></div>
+
+<div class="section">
+  <div class="section-label reveal"><div class="line"></div><div class="text">Boas práticas</div></div>
+  <h2 class="section-heading reveal">8 REGRAS PARA <span class="g">REELS QUE FUNCIONAM</span></h2>
+  <p class="section-sub reveal">As melhores práticas recomendadas diretamente pelo Instagram para maximizar o alcance e o engajamento dos teus Reels.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;" class="reveal">
+    <div class="card"><span class="card-icon">🫶</span><div class="card-title">Conteúdo Partilhável</div><div class="card-desc">Cria conteúdo que as pessoas queiram enviar a amigos. A partilha é um dos sinais mais fortes para o algoritmo.</div></div>
+    <div class="card"><span class="card-icon">⏱️</span><div class="card-title">Hook nos Primeiros 3s</div><div class="card-desc">Prende a atenção imediatamente — nos primeiros 3 segundos decides se alguém continua a ver ou faz scroll.</div></div>
+    <div class="card"><span class="card-icon">🎥</span><div class="card-title">Alta Resolução</div><div class="card-desc">Carrega sempre na maior resolução possível. O Instagram recomenda mínimo 720p e 30fps para boa distribuição.</div></div>
+    <div class="card"><span class="card-icon">🎵</span><div class="card-title">Áudio em Alta</div><div class="card-desc">Usa músicas e sons em tendência. A seta de tendência na biblioteca de sons indica os áudios com melhor desempenho.</div></div>
+    <div class="card"><span class="card-icon">📝</span><div class="card-title">Otimiza para Sem Som</div><div class="card-desc">85% das pessoas vê sem som. Adiciona texto e legendas para que a mensagem chegue sempre, com ou sem áudio.</div></div>
+    <div class="card"><span class="card-icon">🤝</span><div class="card-title">Responde a Comentários</div><div class="card-desc">Interage com os comentários nos primeiros dias — é quando o algoritmo ainda está a avaliar o desempenho do post.</div></div>
+    <div class="card"><span class="card-icon">⏰</span><div class="card-title">Menos de 3 Minutos</div><div class="card-desc">Reels com mais de 3 minutos não são recomendados a novos públicos pelo algoritmo. Mantém o conteúdo conciso.</div></div>
+    <div class="card"><span class="card-icon">🚫</span><div class="card-title">Não Copies</div><div class="card-desc">O Instagram recomenda apenas conteúdo original. Copias reduzem drasticamente o alcance — e não valem o risco.</div></div>
+  </div>
+</div>
+
+<div class="grad-divider"></div>
+
+<div class="section">
+  <div class="section-label reveal"><div class="line"></div><div class="text">Estratégia</div></div>
+  <h2 class="section-heading reveal">DIVERSIFICA O <span class="g">TEU CONTEÚDO</span></h2>
+  <p class="section-sub reveal">Não depencas de um só formato. Cada tipo de conteúdo tem uma função diferente na tua estratégia.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;" class="reveal">
+    <div class="card">
+      <div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;">
+        <span style="font-size:2rem;">📱</span>
+        <div>
+          <div class="badge yellow">Formatos</div>
+          <div class="card-title">Variedade no Feed</div>
+        </div>
+      </div>
+      <div class="card-desc" style="margin-bottom:1rem;">Usa todos os formatos disponíveis — fotos, carrosséis, Reels, Stories e transmissões ao vivo. Cada um serve um propósito diferente na jornada da audiência.</div>
+      <ul class="check-list">
+        <li>Reels: alcance e descoberta por novos públicos</li>
+        <li>Carrosséis: saves e valor educativo</li>
+        <li>Stories: proximidade e interação diária</li>
+        <li>Lives: conversão e comunidade em tempo real</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div style="display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;">
+        <span style="font-size:2rem;">💬</span>
+        <div>
+          <div class="badge pink">Conexão</div>
+          <div class="card-title">Cultiva a Audiência</div>
+        </div>
+      </div>
+      <div class="card-desc" style="margin-bottom:1rem;">A conexão real constrói-se na consistência e na resposta genuína. Evita "isca de engajamento" — o algoritmo penaliza interações artificiais.</div>
+      <ul class="check-list">
+        <li>Responde a comentários e DMs</li>
+        <li>Usa Stories para criar proximidade diária</li>
+        <li>Lives para conversas em tempo real</li>
+        <li>Canais de transmissão para atualizações exclusivas</li>
+      </ul>
+    </div>
+    <div class="info-box reveal" style="grid-column:span 2;">
+      <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.8rem;">♿ Acessibilidade</div>
+      <div style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;">Cria conteúdo para todos</div>
+      <div style="font-size:0.85rem;color:rgba(255,255,255,0.45);line-height:1.65;">O Instagram recomenda o uso de recursos de acessibilidade — legendas automáticas nos Reels, texto sincronizado com o áudio e descrições de imagem nos posts. Para além de ser a coisa certa a fazer, melhora o desempenho (mais pessoas conseguem consumir o conteúdo).</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">IG Creators Hub</div>
+  <div class="footer-links"><a href="index.html">Início</a><a href="inspiracao.html">Inspiração</a><a href="conteudo.html">Conteúdo</a><a href="tempo.html">Poupar Tempo</a><a href="crescer.html">Crescer</a><a href="monetizar.html">Monetizar</a><a href="reels.html">Reels</a><a href="seguranca.html">Segurança</a></div>
+  <div class="footer-note">iapracriadores.pt · 2026</div>
+</footer>
+<script>// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+if(cursor && ring){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx-6+'px';
+    cursor.style.top=my-6+'px';
+  });
+  function animRing(){
+    rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button,.card,.boost-card,.format-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cursor.style.transform='scale(2.5)');
+    el.addEventListener('mouseleave',()=>cursor.style.transform='scale(1)');
+  });
+}
+
+// REVEAL ON SCROLL
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((entry,i)=>{
+    if(entry.isIntersecting){
+      setTimeout(()=>entry.target.classList.add('visible'),i*65);
+      obs.unobserve(entry.target);
+    }
+  });
+},{threshold:0.08});
+reveals.forEach(el=>obs.observe(el));
+
+// IMPACT BARS (optional)
+const barObs=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.impact-fill').forEach(fill=>{
+        const target=fill.dataset.w;
+        fill.style.width='0%';
+        setTimeout(()=>fill.style.width=target,200);
+      });
+      barObs.unobserve(entry.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.bars-section').forEach(el=>barObs.observe(el));
+</script>
+</body>
+</html>
