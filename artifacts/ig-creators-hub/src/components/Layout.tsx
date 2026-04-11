@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
 import { WelcomePopup } from './WelcomePopup';
+import { FloatingLinks } from './FloatingLinks';
 
 const TICKER_ITEMS = [
   'Reels = 50% do tempo no Instagram',
@@ -103,6 +104,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <WelcomePopup />
+      <FloatingLinks />
       <div className="cursor" ref={cursorRef} id="cursor"></div>
       <div className="cursor-ring" ref={ringRef} id="cursorRing"></div>
       <div className="orb orb-1"></div>
