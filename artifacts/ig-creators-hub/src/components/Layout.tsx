@@ -130,24 +130,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           ))}
           <Link
             to="/links"
-            style={{
-              background: location === '/links'
-                ? 'linear-gradient(135deg,#FEDA77,#C13584,#833AB4)'
-                : 'linear-gradient(135deg,rgba(254,218,119,0.15),rgba(131,58,180,0.15))',
-              border: '1px solid rgba(197,53,132,0.3)',
-              color: location === '/links' ? 'white' : '#FEDA77',
-              textDecoration: 'none',
-              fontSize: '0.68rem', fontWeight: 700,
-              letterSpacing: '0.05em',
-              padding: '0.4rem 0.9rem',
-              borderRadius: '20px',
-              transition: 'all 0.2s',
-              textTransform: 'uppercase' as const,
-              whiteSpace: 'nowrap' as const,
-              cursor: 'none',
-            }}
+            className="nav-links-btn"
           >
-            ✨ Links
+            ✨ Os Meus Links
           </Link>
         </nav>
         <div className="nav-badge">
