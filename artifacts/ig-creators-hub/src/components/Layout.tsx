@@ -26,6 +26,8 @@ const NAV_LINKS = [
   { to: '/seguranca', label: 'Segurança' },
 ];
 
+const NAV_LINKS_FOOTER = [...NAV_LINKS, { to: '/links', label: 'Links' }];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -119,6 +121,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
               {label}
             </Link>
           ))}
+          <Link
+            to="/links"
+            style={{
+              background: location === '/links'
+                ? 'linear-gradient(135deg,#FEDA77,#C13584,#833AB4)'
+                : 'linear-gradient(135deg,rgba(254,218,119,0.15),rgba(131,58,180,0.15))',
+              border: '1px solid rgba(197,53,132,0.3)',
+              color: location === '/links' ? 'white' : '#FEDA77',
+              textDecoration: 'none',
+              fontSize: '0.68rem', fontWeight: 700,
+              letterSpacing: '0.05em',
+              padding: '0.4rem 0.9rem',
+              borderRadius: '20px',
+              transition: 'all 0.2s',
+              textTransform: 'uppercase' as const,
+              whiteSpace: 'nowrap' as const,
+              cursor: 'none',
+            }}
+          >
+            ✨ Links
+          </Link>
         </nav>
         <div className="nav-badge">
           <div className="nav-dot"></div>
@@ -144,7 +167,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer>
         <div className="footer-logo">IG Dicas</div>
         <div className="footer-links">
-          {NAV_LINKS.map(({ to, label }) => (
+          {NAV_LINKS_FOOTER.map(({ to, label }) => (
             <Link key={to} to={to}>{label}</Link>
           ))}
         </div>

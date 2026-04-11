@@ -8,6 +8,7 @@ import Crescer from "./pages/Crescer";
 import Monetizar from "./pages/Monetizar";
 import Reels from "./pages/Reels";
 import Seguranca from "./pages/Seguranca";
+import Links from "./pages/Links";
 import NotFound from "./pages/NotFound";
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
         <Route path="/monetizar" component={Monetizar} />
         <Route path="/reels" component={Reels} />
         <Route path="/seguranca" component={Seguranca} />
+        <Route path="/links" component={Links} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
