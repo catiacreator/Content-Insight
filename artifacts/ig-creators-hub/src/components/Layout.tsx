@@ -114,7 +114,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="orb orb-3"></div>
 
       <header>
-        <Link to="/" className="logo">IG Dicas</Link>
+        <Link to="/" className="logo">Insta com Cátia Creator</Link>
         <nav>
           {NAV_LINKS.map(({ to, label }) => (
             <Link key={to} to={to} className={location === to ? 'active' : ''}>
