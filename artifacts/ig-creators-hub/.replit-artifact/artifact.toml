@@ -1,31 +1,32 @@
 kind = "web"
-previewPath = "/"
-title = "IG Creators Hub"
-version = "1.0.0"
-id = "artifacts/ig-creators-hub"
-router = "path"
+  previewPath = "/igcatiacreator"
+  title = "Insta com Cátia Creator"
+  version = "1.0.0"
+  id = "artifacts/ig-creators-hub"
+  router = "path"
 
-[[integratedSkills]]
-name = "react-vite"
-version = "1.0.0"
+  [[integratedSkills]]
+  name = "react-vite"
+  version = "1.0.0"
 
-[[services]]
-name = "web"
-paths = [ "/" ]
-localPort = 18854
+  [[services]]
+  name = "web"
+  paths = [ "/igcatiacreator" ]
+  localPort = 18854
 
-[services.development]
-run = "pnpm --filter @workspace/ig-creators-hub run dev"
+  [services.development]
+  run = "pnpm --filter @workspace/ig-creators-hub run dev"
 
-[services.production]
-build = [ "pnpm", "--filter", "@workspace/ig-creators-hub", "run", "build" ]
-publicDir = "artifacts/ig-creators-hub/dist/public"
-serve = "static"
+  [services.production]
+  build = [ "pnpm", "--filter", "@workspace/ig-creators-hub", "run", "build" ]
+  publicDir = "artifacts/ig-creators-hub/dist/public"
+  serve = "static"
 
-[[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+  [[services.production.rewrites]]
+  from = "/igcatiacreator/*"
+  to = "/index.html"
 
-[services.env]
-PORT = "18854"
-BASE_PATH = "/"
+  [services.env]
+  PORT = "18854"
+  BASE_PATH = "/igcatiacreator/"
+  
