@@ -278,4 +278,4 @@ footer {
   .cursor,.cursor-ring { display:none; }
 }
 
-a { cursor:none; }
+a { cursor:none; color:inherit; }
