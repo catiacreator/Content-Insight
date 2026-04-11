@@ -36,7 +36,7 @@ const LINKS = [
     icon: '🤖',
     label: 'Biblioteca IA para Criadores',
     desc: 'A maior biblioteca de ferramentas de inteligência artificial para criadores de conteúdo em português.',
-    href: 'https://replit.com/@catiacreator/IA-para-Criadores',
+    href: 'https://iaparacriadores.replit.app',
     color: '#B57BFF',
     glow: 'rgba(131,58,180,0.3)',
     border: 'rgba(131,58,180,0.25)',

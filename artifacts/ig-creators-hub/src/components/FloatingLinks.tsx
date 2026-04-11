@@ -24,7 +24,7 @@ const LINKS = [
   {
     icon: '🤖',
     label: 'Biblioteca IA para Criadores',
-    href: 'https://replit.com/@catiacreator/IA-para-Criadores',
+    href: 'https://iaparacriadores.replit.app',
   },
 ];
 
