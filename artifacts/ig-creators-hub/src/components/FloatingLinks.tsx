@@ -21,6 +21,11 @@ const LINKS = [
     label: '@catiacreator',
     href: 'https://instagram.com/catiacreator',
   },
+  {
+    icon: '🤖',
+    label: 'Biblioteca IA para Criadores',
+    href: 'https://replit.com/@catiacreator/IA-para-Criadores',
+  },
 ];
 
 export function FloatingLinks() {
