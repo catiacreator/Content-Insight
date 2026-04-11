@@ -1,4 +1,5 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
+import { LanguageProvider } from "./contexts/LanguageContext";
 import { Layout } from "./components/Layout";
 import Home from "./pages/Home";
 import Inspiracao from "./pages/Inspiracao";
@@ -34,9 +35,11 @@ function Router() {
 
 function App() {
   return (
-    <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-      <Router />
-    </WouterRouter>
+    <LanguageProvider>
+      <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <Router />
+      </WouterRouter>
+    </LanguageProvider>
   );
 }
 

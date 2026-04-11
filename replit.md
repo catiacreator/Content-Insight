@@ -36,8 +36,12 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
 - **Pages**: Início (home), Inspiração, Conteúdo, Poupar Tempo, Crescer, Monetizar, Reels, Segurança
 - **Design**: Dark theme (`#0A0A0A`), Instagram multi-stop gradient (yellow→orange→pink→magenta→purple), Bebas Neue + Outfit fonts, custom cursor, reveal-on-scroll animations, card hover effects
 - **Routing**: `wouter` client-side routing
+- **Language system**: Full i18n for 5 languages — pt-PT, pt-BR, es, en, fr (saved in `localStorage`)
+  - `src/i18n/translations.ts` — all translations for all pages and all 5 languages
+  - `src/contexts/LanguageContext.tsx` — `LanguageProvider` + `useLang()` hook
+  - Language picker in header (desktop dropdown + mobile inline switcher)
 - **Structure**:
   - `src/index.css` — complete design system (CSS variables, cards, badges, checklist, sections, footer)
-  - `src/App.tsx` — router with all 8 routes
-  - `src/components/Layout.tsx` — sticky header, ticker, footer, cursor, scroll reveal
-  - `src/pages/` — one file per page (Home, Inspiracao, Conteudo, Tempo, Crescer, Monetizar, Reels, Seguranca, NotFound)
+  - `src/App.tsx` — router with all 8 routes, wrapped in `<LanguageProvider>`
+  - `src/components/Layout.tsx` — sticky header with language picker, ticker, footer, cursor, scroll reveal
+  - `src/pages/` — one file per page (Home, Inspiracao, Conteudo, Tempo, Crescer, Monetizar, Reels, Seguranca, Fontes, Links, NotFound)
