@@ -129,7 +129,7 @@ export function WelcomePopup() {
               (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(0)';
             }}
           >
-            Não posso esperar! →
+            Mal posso esperar! →
           </button>
         </div>
       </div>
