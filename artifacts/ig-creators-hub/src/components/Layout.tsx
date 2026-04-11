@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { WelcomePopup } from './WelcomePopup';
 import { FloatingLinks } from './FloatingLinks';
@@ -28,8 +28,15 @@ const NAV_LINKS = [
 
 const NAV_LINKS_FOOTER = [...NAV_LINKS, { to: '/links', label: 'Links' }, { to: '/fontes', label: 'Fontes' }];
 
+const ALL_NAV_LINKS = [
+  ...NAV_LINKS,
+  { to: '/links', label: '✨ Links' },
+  { to: '/fontes', label: 'Fontes' },
+];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const cursorRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const mx = useRef(0);
@@ -114,7 +121,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="orb orb-3"></div>
 
       <header>
-        <Link to="/" className="logo">Insta com Cátia Creator</Link>
+        <Link to="/" className="logo" onClick={() => setMobileOpen(false)}>Insta com Cátia Creator</Link>
         <nav>
           {NAV_LINKS.map(({ to, label }) => (
             <Link key={to} to={to} className={location === to ? 'active' : ''}>
@@ -147,7 +154,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="nav-dot"></div>
           2026
         </div>
+        <button
+          className="hamburger"
+          onClick={() => setMobileOpen(o => !o)}
+          aria-label="Menu"
+        >
+          {mobileOpen ? '✕' : '☰'}
+        </button>
       </header>
+
+      {mobileOpen && (
+        <div className="mobile-nav-overlay" onClick={() => setMobileOpen(false)}>
+          <nav className="mobile-nav" onClick={e => e.stopPropagation()}>
+            <div className="mobile-nav-logo">Insta com Cátia Creator</div>
+            {ALL_NAV_LINKS.map(({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                className={location === to ? 'mobile-nav-link active' : 'mobile-nav-link'}
+                onClick={() => setMobileOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
 
       <div className="ticker-wrap">
         <div className="ticker">
